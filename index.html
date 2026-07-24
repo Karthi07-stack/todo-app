@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ledger — To-Do</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="ledger" aria-labelledby="ledger-title">
+    <div class="torn-edge" aria-hidden="true"></div>
+
+    <header class="ledger-header">
+      <div>
+        <p class="ledger-eyebrow">Today's list</p>
+        <h1 id="ledger-title">My Ledger</h1>
+      </div>
+      <span class="count-chip" id="total-chip">0 items</span>
+    </header>
+
+    <form id="add-form" class="add-row" autocomplete="off">
+      <label for="task-input" class="sr-only">Add a new task</label>
+      <input type="text" id="task-input" placeholder="Add a new task…" maxlength="140" required>
+      <button type="submit" aria-label="Add task">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </form>
+
+    <nav class="filters" aria-label="Filter tasks">
+      <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="active">Active</button>
+      <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+    </nav>
+
+    <ul id="task-list" class="task-list"></ul>
+
+    <p id="empty-state" class="empty-state" hidden>Nothing here. Add a task above to get started.</p>
+
+    <footer class="ledger-footer">
+      <span id="remaining-label">0 items left</span>
+      <button type="button" id="clear-completed" class="text-btn">Clear completed</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
